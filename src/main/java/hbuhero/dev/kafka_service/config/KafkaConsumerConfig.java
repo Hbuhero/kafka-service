@@ -131,6 +131,7 @@ public class KafkaConsumerConfig {
             ObjectProvider<ContainerCustomizer<Object, Object, ConcurrentMessageListenerContainer<Object, Object>>> kafkaContainerCustomizer
     ) {
         ConcurrentKafkaListenerContainerFactory<Object, Object> factory = new ConcurrentKafkaListenerContainerFactory<>();
+//        factory.setConcurrency(3); // Set concurrent consumer threads
         configurer.configure(factory, (ConsumerFactory) kafkaConsumerFactory);
         kafkaContainerCustomizer.ifAvailable(factory::setContainerCustomizer);
         return factory;
